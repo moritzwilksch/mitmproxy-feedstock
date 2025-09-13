@@ -7,18 +7,18 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/mitmproxy-feeds
 About mitmproxy
 ---------------
 
-Home: http://mitmproxy.org
+Home: http://mitmproxy.org/
 
-Package license: MIT AND BSD-3-Clause AND LGPL-2.0-only
+Package license: MIT
 
 Summary: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 
 About mitmproxy
 ---------------
 
-Home: http://mitmproxy.org
+Home: http://mitmproxy.org/
 
-Package license: MIT AND BSD-3-Clause AND LGPL-2.0-only AND (LGPL-3.0-only OR GPL-2.0-only)
+Package license: MIT
 
 Summary: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 
