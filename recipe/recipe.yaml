@@ -3,7 +3,7 @@
 context:
   version: 12.1.2
   python_min: "3.12"
-  mitmproxy_rs_version: 0.3.7
+  mitmproxy_rs_version: "0.12.6"
 
 package:
   name: mitmproxy
@@ -13,13 +13,18 @@ source:
   - url: https://github.com/mitmproxy/mitmproxy/archive/refs/tags/v${{ version }}.tar.gz
     sha256: cfd8a44c18db9d811bb2ab0cb894227c71560c5710727d8a119f40f39bbebf0b
     target_directory: mitmproxy
-  - url: https://github.com/mitmproxy/mitmproxy_rs/archive/${{ mitmproxy_rs_version }}.tar.gz
-    sha256: faf4ff0a1f03fa4f732f27a658d386d7623573aa4f70c968856b862270eecbf5
+  - url: https://github.com/mitmproxy/mitmproxy_rs/archive/v${{ mitmproxy_rs_version }}.tar.gz
+    sha256: e766146d09e9c74a83c387bbbfa6736a863b73b60ab9e1f4b5fe53b9ee9bb6fc
     target_directory: mitmproxy-rs
 
+# outputs:
 build:
   number: 1
   script:
+    - if: linux
+      then:
+        - export CFLAGS="${CFLAGS} -D_BSD_SOURCE"
+        - export CFLAGS_x86_64_unknown_linux_gnu="${CFLAGS_x86_64_unknown_linux_gnu} -D_BSD_SOURCE"
     - if: osx
       then: ${{ PYTHON }} -m pip install -vv --no-deps --no-build-isolation ./mitmproxy-rs/mitmproxy-macos
     - if: win
@@ -93,6 +98,8 @@ tests:
         - if: osx
           then: mitmproxy_macos
         - mitmproxy
+        - if: linux
+          then: mitmproxy_linux
   - requirements:
       run:
         - pip
